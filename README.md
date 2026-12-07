@@ -135,14 +135,14 @@ centrality measure for a graph of email-Enron's size). `experiments/evaluate.py 
 
 ### Accessibility
 
-The artifact is available at https://github.com/Chagas823/PrivDG_LAURA/tree/artifact.
+The artifact is available at https://github.com/Chagas823/PrivDG.
 It is released under the MIT license (`LICENSE`).
 
 ### Set Up the Environment
 
 ```bash
-git clone --branch artifact https://github.com/Chagas823/PrivDG_LAURA.git
-cd PrivDG_LAURA
+git clone https://github.com/Chagas823/PrivDG.git
+cd PrivDG
 docker build -t privdg:popets27 .
 ```
 
