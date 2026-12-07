@@ -19,8 +19,8 @@ Requested Badge(s):
    calibrated by a constant-size linear program (Section 4). It also includes
    the two ablations evaluated in Section 6 (PrivDG+RR and PrivDG without
    degree correction), the evaluation harness for every metric in Section 6
-   and Appendices E, F, G, J, L, M and N, and the four public datasets used
-   in the paper. The scripts write every value shown in the paper's figures
+   and Appendices E, F, G, J, L, M and N. The four public datasets used in the
+   paper are not included; their sources are listed below. The scripts write every value shown in the paper's figures
    and tables to CSV files. The implementations of the two baselines,
    PrivGraph (https://github.com/Privacy-Graph/PrivGraph) and dK-DGDP
    (https://github.com/Alston0/dK-DGDP), are linked in `privgraph/` and
@@ -39,15 +39,15 @@ Code layout:
 | `experiments/metrics_privdg_extended.py`, `experiments/compute_metrics.py` | the metric code used for the paper | Sec. 6.3, App. L–N |
 | `experiments/` (other files) | graph generation (`generate.py`), evaluation driver (`evaluate.py`), figures (`plot_main.py`), Table 1 (`dataset_stats.py`) and appendix experiments | Sec. 6, App. E–J |
 | `run_artifact.sh` | runs the tests and every experiment (`test`, `reduced` or `full`) | |
-| `data/` | the four datasets of Table 1 | Sec. 6.1 |
+| `data/` | where the four datasets of Table 1 must be placed (not included) | Sec. 6.1 |
 | `privgraph/`, `dkdgdp/` | links to the implementations of the two baselines | Sec. 6.2 |
 | `tests/` | unit and end-to-end tests | |
 
 ### Security/Privacy Issues and Ethical Concerns
 
 The artifact does not disable any security mechanism and runs no vulnerable
-code. It includes four public datasets from the Stanford SNAP repository
-(bitcoin-alpha, Wiki-Vote, p2p-Gnutella30 and email-Enron) and uses only their
+code. It uses four public datasets from the Stanford SNAP repository
+(bitcoin-alpha, Wiki-Vote, p2p-Gnutella30 and email-Enron) and only their
 graph structure, that is, opaque integer node identifiers and directed edges.
 No human subjects were involved (see the Ethical Considerations section of the
 paper). The Gurobi solver is used under the free size-limited license that ships
@@ -87,22 +87,24 @@ with the `gurobipy` pip package; no license file or account is needed.
    variables and constraints, valid until 2028-11-29). LAURA's LP has 7
    variables and 66 constraints, so no other license is required.
 6. ML models: none.
-7. Datasets: the four SNAP datasets of Table 1 are included in `data/`
-   as directed edge lists (one "source target" pair per line), exactly as
-   used in the paper:
+7. Datasets: the four SNAP datasets of Table 1 are not included in the
+   repository. Download them from the sources below and save them in `data/`
+   (create the folder) with the file names below, as directed edge lists
+   with one "source target" pair of integer node ids per line:
 
    | Dataset | File | Source | \|V\| | \|E\| |
    |---|---|---|---|---|
    | bitcoin-alpha | `data/bitcoin_alpha.txt` | https://snap.stanford.edu/data/soc-sign-bitcoinalpha.csv.gz | 3,783 | 24,186 |
    | Wiki-Vote | `data/Wiki-Vote.txt` | https://snap.stanford.edu/data/wiki-Vote.txt.gz | 7,115 | 103,689 |
    | p2p-Gnutella30 | `data/p2p-Gnutella30.txt` | https://snap.stanford.edu/data/p2p-Gnutella30.txt.gz | 36,682 | 88,328 |
-   | email-Enron | `data/Email-Enron.txt` | https://snap.stanford.edu/data/email-Enron.txt.gz | 36,692 | 367,662 |
+   | email-Enron | `data/Email-Enron.txt` | https://sparse.tamu.edu/SNAP/email-Enron | 36,692 | 367,662 |
 
    For bitcoin-alpha, only the source and target columns of the SNAP file
    are kept (ratings and timestamps are not used), with node identifiers
    0..|V|-1.
 
-   `experiments/dataset_stats.py` recomputes Table 1 from these files and
+   Without these files, the scripts stop with a message saying which file
+   is missing. `experiments/dataset_stats.py` recomputes Table 1 from these files and
    reports, in its `matches_paper` column, whether each one has the number
    of nodes and edges of the paper; every script also warns if a dataset
    does not match.
@@ -159,7 +161,8 @@ python3.13 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then check the datasets against Table 1 (also writes `results/table1.csv`):
+Then place the datasets in `data/` (see Software Requirements) and check
+them against Table 1 (also writes `results/table1.csv`):
 
 ```bash
 python experiments/dataset_stats.py

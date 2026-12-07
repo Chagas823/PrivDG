@@ -24,11 +24,12 @@ def main():
     ap.add_argument("--datasets", nargs="+", default=["bitcoin-alpha", "wiki-vote", "p2p-gnutella30", "email-enron"])
     ap.add_argument("--out", type=Path, default=RESULTS_DIR)
     args = ap.parse_args()
+    missing = [str(dataset_path(ds)) for ds in args.datasets if not dataset_path(ds).exists()]
+    if missing:
+        raise SystemExit("missing dataset file(s): " + ", ".join(missing)
+                         + "\nDownload the datasets as described in README.md (Software Requirements).")
     rows = []
     for ds in args.datasets:
-        if not dataset_path(ds).exists():
-            print(f"skipping {ds}: not downloaded")
-            continue
         g = load_edgelist_igraph(str(dataset_path(ds)))
         n, m = g.vcount(), g.ecount()
         st = structural_statistics(g)
